@@ -71,3 +71,28 @@ class AircraftTelemetry(BaseModel):
     electrical: ElectricalTelemetry
     engine: EngineTelemetry
     navigation: NavigationTelemetry
+
+class StoredTelemetryRecord(BaseModel):
+    """Telemetry record returned from the database."""
+
+    model_config = {
+        "from_attributes": True,
+    }
+
+    id: int
+    aircraft_id: str
+    timestamp: datetime
+
+    main_bus_voltage: float
+    battery_voltage: float
+    generator_current: float
+    battery_current: float
+
+    oil_pressure_psi: float
+    oil_temperature_f: float
+    vibration_ips: float
+
+    indicated_altitude_ft: float
+    gps_altitude_ft: float
+    indicated_airspeed_kts: float
+    heading_deg: float
